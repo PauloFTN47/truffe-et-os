@@ -1,7 +1,7 @@
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'truffe-os-' + VERSION;
 const ASSETS = [
-  './', 'index.html', 'styles.css?v=4', 'app.js?v=4', 'catalogue.js?v=4', 'config.js?v=4',
+  './', 'index.html', 'styles.css?v=5', 'app.js?v=5', 'catalogue.js?v=5', 'config.js?v=5',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon-maskable-512.png', 'icons/avatar.jpg', 'icons/photo.jpg'
 ];
 
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin) return; // l'API passe directement
   if (req.mode === 'navigate') {
     // Réseau d'abord pour la page (le lien ?k=… est ignoré pour le cache)
-    e.respondWith(fetch(req).then(r => {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
       const copy = r.clone();
       caches.open(CACHE).then(c => c.put('index.html', copy));
       return r;
