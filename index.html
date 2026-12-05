@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -65,6 +65,18 @@
       </div>
       <div id="list-stock" class="list"></div>
     </section>
+
+    <section id="view-repas" class="view" hidden>
+      <div class="title row"><div><h1>J'ai faim</h1><p id="sub-repas"></p></div><button type="button" class="btn-pill" id="btn-new-meal">+ Repas</button></div>
+      <button type="button" id="btn-missing-all" class="missing-bar" hidden></button>
+      <div id="list-repas" class="list"></div>
+    </section>
+
+    <section id="view-recettes" class="view" hidden>
+      <div class="title row"><div><h1>Recettes</h1><p id="sub-recettes"></p></div><button type="button" class="btn-pill" id="btn-new-rec">+ Recette</button></div>
+      <div class="addbar"><div class="field"><input id="search-rec" type="search" placeholder="Chercher une recette…" autocomplete="off"></div></div>
+      <div id="list-recettes" class="list"></div>
+    </section>
   </main>
 
   <nav class="tabs">
@@ -75,6 +87,14 @@
     <button type="button" data-view="stock">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>
       <span>Stock</span><b id="badge-stock" class="badge warn" hidden></b>
+    </button>
+    <button type="button" data-view="repas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17.5 21V3c-2.2 1.6-3.5 4.3-3.5 7.5V14h3.5"/></svg>
+      <span>J'ai faim</span>
+    </button>
+    <button type="button" data-view="recettes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v14H7.5A2.5 2.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-4M9 7.5h6"/></svg>
+      <span>Recettes</span>
     </button>
   </nav>
 </div>
@@ -103,11 +123,56 @@
   </div>
 </div>
 
+<div id="sheet-meal" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="ml-title">
+    <h3 id="ml-title">Nouveau repas</h3>
+    <label>Plat<div class="field"><input id="ml-nom" type="text" placeholder="ex. Lasagnes, raclette…" autocomplete="off" autocapitalize="sentences"><div class="suggest" id="ml-sug" hidden></div></div></label>
+    <div class="row2">
+      <label>Date<input id="ml-date" type="date"></label>
+      <div class="lbl">Moment<div class="seg2" id="ml-moment"><button type="button" data-m="midi">☀️ Midi</button><button type="button" data-m="soir">🌙 Soir</button></div></div>
+    </div>
+    <label>Note<input id="ml-note" type="text" placeholder="ex. avec Julie et Tom, apéro…" autocomplete="off"></label>
+    <div class="lbl ing-head">Ingrédients <span id="ml-ing-sum"></span></div>
+    <div class="ing" id="ml-ing"></div>
+    <div class="sh-actions">
+      <button id="ml-save" type="button" class="primary">Enregistrer</button>
+      <button id="ml-missing" type="button" class="accent" hidden></button>
+      <button id="ml-to-rec" type="button">📖 Enregistrer comme recette</button>
+      <button id="ml-del" type="button" class="danger">Supprimer ce repas</button>
+      <button type="button" class="ghost" data-close>Annuler</button>
+    </div>
+  </div>
+</div>
+
+<div id="sheet-rec" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="rc-title">
+    <h3 id="rc-title">Nouvelle recette</h3>
+    <div class="row2 wide-first">
+      <label>Nom<input id="rc-nom" type="text" placeholder="ex. Lasagnes de Lily" autocomplete="off" autocapitalize="sentences"></label>
+      <label>Personnes<input id="rc-portions" type="text" inputmode="numeric" placeholder="ex. 4" autocomplete="off"></label>
+    </div>
+    <div class="lbl ing-head">Ingrédients <span id="rc-ing-sum"></span></div>
+    <div class="ing" id="rc-ing"></div>
+    <label>Préparation<textarea id="rc-etapes" rows="5" placeholder="Les étapes, les astuces…"></textarea></label>
+    <label>Lien (optionnel)<input id="rc-lien" type="url" placeholder="https://…" autocomplete="off"></label>
+    <a id="rc-open" class="ext-link" target="_blank" rel="noopener" hidden>Ouvrir la recette ↗</a>
+    <div class="sh-actions">
+      <button id="rc-save" type="button" class="primary">Enregistrer</button>
+      <button id="rc-plan" type="button" class="accent">🍽️ Planifier ce repas</button>
+      <button id="rc-missing" type="button" hidden></button>
+      <button id="rc-del" type="button" class="danger">Supprimer la recette</button>
+      <button type="button" class="ghost" data-close>Annuler</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="confetti" class="confetti" aria-hidden="true"></div>
 
-<script src="config.js?v=7"></script>
-<script src="catalogue.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="catalogue.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

@@ -73,7 +73,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 body.noscroll { overflow: hidden; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 
@@ -251,7 +251,7 @@ html[data-theme="dark"] .finish-bar button.armed { color: #1a0f08; }
 .tabs {
   position: fixed; left: 50%; transform: translateX(-50%); z-index: 20;
   bottom: calc(env(safe-area-inset-bottom) + 8px);
-  display: flex; gap: 4px; padding: 5px; width: min(340px, calc(100% - 32px));
+  display: flex; gap: 2px; padding: 5px; width: min(460px, calc(100% - 24px));
   border-radius: 22px;
   background: var(--glass-strong);
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
@@ -259,14 +259,15 @@ html[data-theme="dark"] .finish-bar button.armed { color: #1a0f08; }
   box-shadow: 0 10px 30px rgba(31, 42, 68, .14);
 }
 .tabs button {
-  flex: 1; height: 46px;
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  border: 0; background: none; color: var(--muted); font-size: 15px; font-weight: 600; border-radius: 17px;
+  position: relative; flex: 1; min-width: 0; height: 50px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 0; background: none; color: var(--muted); font-size: 11.5px; font-weight: 600; border-radius: 17px; white-space: nowrap;
   transition: background .2s, color .2s;
 }
 .tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .tabs button.on { color: var(--salmon); background: var(--salmon-soft); }
 .badge {
+  position: absolute; top: 3px; left: calc(50% + 7px);
   min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px;
   background: var(--salmon); color: #fff; font-size: 11.5px; line-height: 19px; font-weight: 700; text-align: center;
 }
@@ -338,3 +339,88 @@ html[data-theme="dark"] .toast { background: rgba(244, 236, 228, .9); color: #11
 }
 .theme-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme-btn svg .fill { fill: currentColor; stroke: none; }
+
+/* ---------- Titres avec bouton ---------- */
+.title.row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.btn-pill {
+  flex: none; height: 38px; padding: 0 15px; border: 0; border-radius: 999px; margin-bottom: 2px;
+  background: var(--salmon); color: #fff; font-weight: 600; font-size: 15px; box-shadow: 0 6px 16px rgba(242, 112, 63, .3);
+}
+.btn-pill:active { transform: scale(.95); }
+#view-recettes .addbar, #view-repas .addbar { position: static; }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+/* ---------- J'ai faim ---------- */
+.missing-bar {
+  display: block; width: 100%; margin: 8px 0 4px; padding: 12px 14px; text-align: left;
+  border-radius: 14px; border: 1px solid var(--glass-border); box-shadow: var(--shadow);
+  background: var(--salmon-soft); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  color: var(--salmon); font-weight: 600; font-size: 15px;
+}
+.missing-bar small { font-weight: 400; color: var(--muted); }
+.day { margin-top: 16px; }
+.day-h { display: flex; align-items: baseline; gap: 8px; margin: 0 6px 7px; font-size: 15px; font-weight: 600; }
+.day-h small { font-size: 12px; font-weight: 600; color: var(--salmon); background: var(--salmon-soft); padding: 2px 8px; border-radius: 999px; }
+.day.today .group { box-shadow: 0 0 0 2px var(--salmon-soft), var(--shadow); }
+.cat.later { margin-top: 30px; }
+.slot { display: flex; align-items: stretch; min-height: 48px; }
+.slot + .slot { border-top: 1px solid var(--hair); }
+.mom { flex: none; width: 58px; padding: 15px 0 0 16px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.slot-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.meal {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%;
+  padding: 11px 14px 11px 0; border: 0; background: none; text-align: left;
+}
+.meal + .meal { border-top: 1px solid var(--hair); }
+.meal .nm { display: flex; align-items: center; gap: 7px; }
+.slot-add { align-self: flex-start; height: 48px; padding: 0 14px 0 0; border: 0; background: none; color: color-mix(in srgb, var(--muted) 75%, transparent); font-size: 15px; }
+.slot-add:active { color: var(--salmon); }
+
+.dot { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.dot.ok { background: var(--green); }
+.dot.bientot { background: var(--amber); }
+.dot.liste { background: #4b7bd8; }
+.dot.manque { background: var(--red); }
+
+/* ---------- Recettes ---------- */
+.item.r .txt { padding-left: 16px; }
+.item.r .nm { display: flex; align-items: center; gap: 7px; }
+.plan-btn {
+  flex: none; margin-right: 12px; height: 34px; padding: 0 12px; border-radius: 10px; border: 0;
+  background: var(--salmon-soft); color: var(--salmon); font-size: 14px; font-weight: 600;
+}
+
+/* ---------- Fiches repas / recette ---------- */
+.sheet-card .field { position: relative; }
+.sheet-card .suggest { top: 56px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row2.wide-first { grid-template-columns: 1fr 96px; }
+.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+.ing-head { display: flex; justify-content: space-between; margin: 4px 0 6px; }
+.ing-head span { font-weight: 500; }
+.seg2 { display: flex; gap: 3px; margin-top: 5px; padding: 3px; height: 46px; border-radius: 12px; background: var(--hair); }
+.seg2 button { flex: 1; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 14.5px; font-weight: 600; }
+.seg2 button.on { background: var(--glass-strong); color: var(--ink); box-shadow: 0 1px 3px rgba(31, 42, 68, .14); }
+.sheet-card textarea {
+  display: block; width: 100%; margin-top: 5px; padding: 10px 13px; min-height: 110px; resize: vertical;
+  border: 1px solid var(--hair); border-radius: 12px; background: var(--glass); color: var(--ink); font-size: 16px; line-height: 1.45; outline: none;
+}
+.sheet-card textarea:focus { border-color: var(--salmon); box-shadow: 0 0 0 4px var(--salmon-soft); }
+.ext-link { display: inline-block; margin: -4px 0 8px; color: var(--salmon); font-weight: 600; text-decoration: none; }
+
+.ing { margin-bottom: 14px; }
+.ing-list { border-radius: 14px; background: var(--glass); border: 1px solid var(--hair); overflow: hidden; }
+.ing-row { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 4px 0 13px; }
+.ing-row + .ing-row { border-top: 1px solid var(--hair); }
+.ing-n { flex: 1; min-width: 0; display: flex; flex-direction: column; font-weight: 500; overflow-wrap: anywhere; }
+.ing-n small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.sheet-card .ing-qty { flex: none; width: 84px; height: 36px; margin: 0; padding: 0 9px; font-size: 14.5px; border-radius: 9px; }
+.ing-x { flex: none; width: 36px; height: 36px; border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; }
+.ing-empty { margin: 0; padding: 14px; color: var(--muted); font-size: 14.5px; }
+.ing-add { display: flex; gap: 6px; margin-top: 8px; }
+.ing-add .field { flex: 1; min-width: 0; }
+.sheet-card .ing-add input { margin-top: 0; height: 44px; }
+.sheet-card .ing-add .ing-q { flex: none; width: 84px; }
+.sheet-card .ing-add .suggest { top: 48px; }
+.btn-add.sm { width: 44px; height: 44px; font-size: 24px; border-radius: 12px; }
+.sh-actions .accent { background: var(--salmon-soft); color: var(--salmon); }
