@@ -148,12 +148,15 @@
 
   function groupByCat(items) {
     const out = [];
-    CATS.forEach(c => {
+    CATS.forEach((c, i) => {
       const g = items.filter(p => catOf(p) === c.id).sort(byName);
-      if (g.length) out.push([c, g]);
+      if (g.length) out.push([Object.assign({ i }, c), g]);
     });
     return out;
   }
+  const catHead = (c, n) => `<h4 class="cat"><span class="pill c${c.i}">${c.e} ${esc(c.id)}</span><small>${n}</small></h4>`;
+  const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+  let pop = { id: null, t: 0 };
 
   const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
 
@@ -163,7 +166,8 @@
       p.etat === 'bientot' ? 'bientôt fini' : '',
       p.listePar && p.listePar !== me ? 'ajouté par ' + p.listePar : ''
     ].filter(Boolean).join(' · ');
-    return `<div class="item c${p.panier ? ' checked' : ''}" data-id="${esc(p.id)}">
+    const isPop = pop.id === p.id && Date.now() - pop.t < 700;
+    return `<div class="item c${p.panier ? ' checked' : ''}${isPop ? ' pop' : ''}" data-id="${esc(p.id)}">
       <button type="button" class="check" data-act="toggle" aria-label="${p.panier ? 'Décocher' : 'Cocher'} ${esc(p.nom)}">${CHECK_SVG}</button>
       <button type="button" class="txt" data-act="toggle"><span class="nm">${esc(p.nom)}</span>${meta ? `<span class="meta">${esc(meta)}</span>` : ''}</button>
       <button type="button" class="more" data-act="edit" aria-label="Modifier ${esc(p.nom)}">⋯</button>
@@ -179,15 +183,18 @@
       h = `<div class="empty"><div class="empty-ico">🛒</div><p><b>Liste vide.</b></p>
         <p>Ajoute un article ci-dessus, ou passe un produit en <i>Bientôt</i> ou <i>Fini</i> dans l'onglet Stock : il arrive ici tout seul.</p></div>`;
     } else {
-      if (!todo.length) h += `<div class="all-done">Tout est dans le panier 👌</div>`;
       groupByCat(todo).forEach(([c, g]) => {
-        h += `<h4 class="cat"><span>${c.e} ${esc(c.id)}</span><small>${g.length}</small></h4><div class="group">${g.map(rowCourse).join('')}</div>`;
+        h += `${catHead(c, g.length)}<div class="group">${g.map(rowCourse).join('')}</div>`;
       });
       if (done.length) {
-        h += `<h4 class="cat done"><span>Dans le panier</span><small>${done.length}</small></h4><div class="group">${done.map(rowCourse).join('')}</div>`;
+        h += `<h4 class="cat done"><span class="pill basket">🧺 Dans le panier</span><small>${done.length}</small></h4><div class="group">${done.map(rowCourse).join('')}</div>`;
       }
     }
     $('#list-courses').innerHTML = h;
+    $('#hello-courses').textContent = me ? `Salut ${me} 👋` : 'Salut 👋';
+    $('#sub-courses').textContent = !items.length ? 'Rien à acheter. Le frigo est content 🍣'
+      : !todo.length ? 'Tout est dans le panier, direction la caisse 🎉'
+      : plural(todo.length, 'article') + ' à acheter' + (done.length ? ` · ${done.length} dans le panier` : '');
     const fb = $('#finish-bar');
     fb.hidden = !done.length;
     if (!done.length) disarmFinish();
@@ -224,10 +231,13 @@
       h = `<div class="empty small"><p>${q ? `Aucun produit ne correspond à « ${esc($('#add-stock').value.trim())} ». Appuie sur + pour l'ajouter.` : 'Aucun produit dans cet état.'}</p></div>`;
     } else {
       groupByCat(items).forEach(([c, g]) => {
-        h += `<h4 class="cat"><span>${c.e} ${esc(c.id)}</span><small>${g.length}</small></h4><div class="group">${g.map(rowStock).join('')}</div>`;
+        h += `${catHead(c, g.length)}<div class="group">${g.map(rowStock).join('')}</div>`;
       });
     }
     $('#list-stock').innerHTML = h;
+    $('#sub-stock').textContent = !products.length ? 'Ajoute ce que vous avez à la maison'
+      : [plural(counts.all, 'produit'), counts.bientot ? `${counts.bientot} bientôt fini${counts.bientot > 1 ? 's' : ''}` : '',
+         counts.fini ? `${counts.fini} fini${counts.fini > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
     const low = counts.bientot + counts.fini;
     const b = $('#badge-stock');
     b.hidden = true; b.textContent = low; // réservé (pas affiché pour l'instant)
@@ -390,6 +400,7 @@
   }
 
   function togglePanier(p) {
+    if (!p.panier) pop = { id: p.id, t: Date.now() };
     commit([{ op: 'upsert', id: p.id, f: { panier: !p.panier } }]);
   }
 
@@ -418,7 +429,23 @@
       l: i === 0 ? `Courses terminées : ${done.length} article${done.length > 1 ? 's' : ''} rangé${done.length > 1 ? 's' : ''}` : ''
     }));
     commit(ops);
+    confetti();
     toast(`${done.length} article${done.length > 1 ? 's' : ''} passé${done.length > 1 ? 's' : ''} en stock`);
+  }
+
+  function confetti() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = $('#confetti');
+    const em = ['🎉', '🍣', '🥕', '🧀', '✨', '🥑', '🍤', '🎊'];
+    let h = '';
+    for (let i = 0; i < 28; i++) {
+      const x = Math.random() * 100, d = 0.9 + Math.random() * 0.9, del = Math.random() * 0.35;
+      const r = Math.round(Math.random() * 360 - 180), s = 18 + Math.random() * 16;
+      h += `<span style="left:${x}%;font-size:${s}px;animation-duration:${d}s;animation-delay:${del}s;--r:${r}deg">${em[i % em.length]}</span>`;
+    }
+    box.innerHTML = h;
+    clearTimeout(confetti.t);
+    confetti.t = setTimeout(() => { box.innerHTML = ''; }, 2400);
   }
 
   // ---------- Fiche produit ----------

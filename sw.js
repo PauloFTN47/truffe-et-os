@@ -1,8 +1,8 @@
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'truffe-os-' + VERSION;
 const ASSETS = [
-  './', 'index.html', 'styles.css?v=2', 'app.js?v=2', 'catalogue.js?v=2', 'config.js?v=2',
-  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+  './', 'index.html', 'styles.css?v=3', 'app.js?v=3', 'catalogue.js?v=3', 'config.js?v=3',
+  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon-maskable-512.png', 'icons/avatar.jpg', 'icons/photo.jpg'
 ];
 
 self.addEventListener('install', e => {

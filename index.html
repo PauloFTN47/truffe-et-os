@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4a3427">
+<meta name="theme-color" content="#fff6ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141b2d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,17 +13,21 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div id="app" hidden>
   <header class="top">
-    <div class="brand">Truffe <span class="amp">&amp;</span> Os</div>
+    <div class="brand-wrap"><img class="avatar" src="icons/avatar.jpg" alt="" width="38" height="38"><div class="brand">Truffe <span class="amp">&amp;</span> Os</div></div>
     <button class="who" id="who" type="button"><span id="sync" class="sync"></span><span id="sync-label" class="sync-label"></span><span id="me"></span></button>
   </header>
 
   <main>
     <section id="view-courses" class="view">
+      <div class="hero courses"><div><p class="hello" id="hello-courses">Salut 👋</p><p class="sub" id="sub-courses"></p></div><div class="hero-emoji" aria-hidden="true">🛒</div></div>
       <div class="addbar">
         <div class="field">
           <input id="add-courses" type="text" placeholder="Ajouter à la liste…" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">
@@ -38,6 +43,7 @@
     </section>
 
     <section id="view-stock" class="view" hidden>
+      <div class="hero stock"><div><p class="hello">La réserve</p><p class="sub" id="sub-stock"></p></div><div class="hero-emoji" aria-hidden="true">🍣</div></div>
       <div class="addbar">
         <div class="field">
           <input id="add-stock" type="text" placeholder="Chercher ou ajouter un produit…" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">
@@ -70,6 +76,7 @@
 
 <div id="login" class="login" hidden>
   <div class="login-card">
+    <img class="login-photo" src="icons/photo.jpg" alt="">
     <div class="brand big">Truffe <span class="amp">&amp;</span> Os</div>
     <p id="login-msg">Ouvre l'appli avec ton lien personnel (celui de Paul ou celui de Lily).</p>
   </div>
@@ -92,9 +99,10 @@
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="confetti" class="confetti" aria-hidden="true"></div>
 
-<script src="config.js?v=2"></script>
-<script src="catalogue.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="catalogue.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
