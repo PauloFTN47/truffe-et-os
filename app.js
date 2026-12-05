@@ -154,7 +154,7 @@
     });
     return out;
   }
-  const catHead = (c, n) => `<h4 class="cat"><span class="pill c${c.i}">${c.e} ${esc(c.id)}</span><small>${n}</small></h4>`;
+  const catHead = (c, n) => `<h4 class="cat c${c.i}"><span>${c.e} ${esc(c.id)}</span><small>${n}</small></h4>`;
   const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
   let pop = { id: null, t: 0 };
 
@@ -187,13 +187,12 @@
         h += `${catHead(c, g.length)}<div class="group">${g.map(rowCourse).join('')}</div>`;
       });
       if (done.length) {
-        h += `<h4 class="cat done"><span class="pill basket">🧺 Dans le panier</span><small>${done.length}</small></h4><div class="group">${done.map(rowCourse).join('')}</div>`;
+        h += `<h4 class="cat done"><span>🧺 Dans le panier</span><small>${done.length}</small></h4><div class="group">${done.map(rowCourse).join('')}</div>`;
       }
     }
     $('#list-courses').innerHTML = h;
-    $('#hello-courses').textContent = me ? `Salut ${me} 👋` : 'Salut 👋';
-    $('#sub-courses').textContent = !items.length ? 'Rien à acheter. Le frigo est content 🍣'
-      : !todo.length ? 'Tout est dans le panier, direction la caisse 🎉'
+    $('#sub-courses').textContent = !items.length ? 'Rien à acheter 🍣'
+      : !todo.length ? 'Tout est dans le panier 🎉'
       : plural(todo.length, 'article') + ' à acheter' + (done.length ? ` · ${done.length} dans le panier` : '');
     const fb = $('#finish-bar');
     fb.hidden = !done.length;
