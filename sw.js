@@ -1,7 +1,7 @@
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = 'truffe-os-' + VERSION;
 const ASSETS = [
-  './', 'index.html', 'styles.css?v=6', 'app.js?v=6', 'catalogue.js?v=6', 'config.js?v=6',
+  './', 'index.html', 'styles.css?v=7', 'app.js?v=7', 'catalogue.js?v=7', 'config.js?v=7',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon-maskable-512.png', 'icons/avatar.jpg', 'icons/photo.jpg'
 ];
 

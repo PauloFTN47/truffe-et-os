@@ -21,8 +21,10 @@
   --nav-h: 62px;
   color-scheme: light dark;
 }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
-  :root {
+html:not([data-theme="light"]) {
     --bg: #11172a;
     --glass: rgba(34, 44, 74, .55);
     --glass-strong: rgba(34, 44, 74, .78);
@@ -41,6 +43,24 @@
     --shadow: 0 8px 24px rgba(0, 0, 0, .25);
   }
 }
+html[data-theme="dark"] {
+    --bg: #11172a;
+    --glass: rgba(34, 44, 74, .55);
+    --glass-strong: rgba(34, 44, 74, .78);
+    --glass-border: rgba(255, 255, 255, .08);
+    --ink: #f4ece4;
+    --muted: #a3a6bd;
+    --hair: rgba(255, 255, 255, .08);
+    --salmon: #ff8a5f;
+    --salmon-soft: rgba(255, 138, 95, .16);
+    --navy: #0c1120;
+    --green: #5fd394;
+    --amber: #ffc25a;
+    --amber-soft: rgba(255, 194, 90, .15);
+    --red: #ff7d80;
+    --red-soft: rgba(255, 125, 128, .15);
+    --shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -68,7 +88,7 @@ button { cursor: pointer; }
 }
 .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 @media (prefers-color-scheme: dark) {
-  .bg, .login {
+html:not([data-theme="light"]) .bg, html:not([data-theme="light"]) .login {
     background:
       radial-gradient(60% 40% at 0% 0%, rgba(242, 112, 63, .22), transparent 70%),
       radial-gradient(50% 35% at 100% 12%, rgba(255, 198, 92, .12), transparent 70%),
@@ -76,6 +96,13 @@ button { cursor: pointer; }
       var(--bg);
   }
 }
+html[data-theme="dark"] .bg, html[data-theme="dark"] .login {
+    background:
+      radial-gradient(60% 40% at 0% 0%, rgba(242, 112, 63, .22), transparent 70%),
+      radial-gradient(50% 35% at 100% 12%, rgba(255, 198, 92, .12), transparent 70%),
+      radial-gradient(60% 45% at 85% 100%, rgba(70, 110, 190, .25), transparent 70%),
+      var(--bg);
+  }
 
 /* Surfaces en verre */
 .group, .field input, .cat-select, .filters button, .who, .suggest {
@@ -189,7 +216,10 @@ main { max-width: 640px; margin: 0 auto; padding: 0 16px calc(var(--nav-h) + env
 .filters button span { color: var(--muted); margin-left: 3px; font-size: 13px; }
 .filters button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
 .filters button.on span { color: inherit; opacity: .7; }
-@media (prefers-color-scheme: dark) { .filters button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); } }
+@media (prefers-color-scheme: dark) {
+html:not([data-theme="light"]) .filters button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+}
+html[data-theme="dark"] .filters button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
 .empty { text-align: center; color: var(--muted); padding: 44px 24px; }
 .empty.small { padding: 28px 16px; }
@@ -210,7 +240,12 @@ main { max-width: 640px; margin: 0 auto; padding: 0 16px calc(var(--nav-h) + env
 }
 .finish-bar button span { font-weight: 400; opacity: .9; }
 .finish-bar button.armed { background: var(--salmon); box-shadow: 0 10px 24px rgba(242, 112, 63, .32); }
-@media (prefers-color-scheme: dark) { .finish-bar button { color: #0b1a11; } .finish-bar button.armed { color: #1a0f08; } }
+@media (prefers-color-scheme: dark) {
+html:not([data-theme="light"]) .finish-bar button { color: #0b1a11; }
+html:not([data-theme="light"]) .finish-bar button.armed { color: #1a0f08; }
+}
+html[data-theme="dark"] .finish-bar button { color: #0b1a11; }
+html[data-theme="dark"] .finish-bar button.armed { color: #1a0f08; }
 
 /* ---------- Onglets (barre flottante en verre) ---------- */
 .tabs {
@@ -274,7 +309,10 @@ main { max-width: 640px; margin: 0 auto; padding: 0 16px calc(var(--nav-h) + env
   font-size: 14.5px; font-weight: 500; max-width: calc(100% - 32px); text-align: center;
   transition: opacity .2s, transform .2s;
 }
-@media (prefers-color-scheme: dark) { .toast { background: rgba(244, 236, 228, .9); color: #11172a; } }
+@media (prefers-color-scheme: dark) {
+html:not([data-theme="light"]) .toast { background: rgba(244, 236, 228, .9); color: #11172a; }
+}
+html[data-theme="dark"] .toast { background: rgba(244, 236, 228, .9); color: #11172a; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- Confettis ---------- */
@@ -290,3 +328,13 @@ main { max-width: 640px; margin: 0 auto; padding: 0 16px calc(var(--nav-h) + env
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Bouton thème ---------- */
+.top-right { display: flex; align-items: center; gap: 8px; }
+.theme-btn {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border); box-shadow: var(--shadow); color: var(--ink);
+}
+.theme-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn svg .fill { fill: currentColor; stroke: none; }

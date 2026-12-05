@@ -474,6 +474,31 @@
   }
   function changed(p, f) { return Object.keys(f).some(k => (p[k] || '') !== f[k]); }
 
+  // ---------- Thème clair / sombre ----------
+  const THEMES = ['auto', 'light', 'dark'];
+  const THEME_LABEL = { auto: 'Thème : automatique (comme le téléphone)', light: 'Thème : clair', dark: 'Thème : sombre' };
+  const THEME_ICON = {
+    auto: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="fill" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>',
+    light: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
+  };
+  let theme = lsGet('to_theme', 'auto');
+  if (!THEMES.includes(theme)) theme = 'auto';
+  function applyTheme(show) {
+    const root = document.documentElement;
+    if (theme === 'auto') delete root.dataset.theme; else root.dataset.theme = theme;
+    const btn = $('#theme-btn');
+    btn.innerHTML = THEME_ICON[theme];
+    btn.setAttribute('aria-label', THEME_LABEL[theme]);
+    btn.title = THEME_LABEL[theme];
+    const dark = theme === 'dark' || (theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+      if (theme === 'auto') { m.content = m.media.includes('dark') ? '#141b2d' : '#fff6ec'; }
+      else m.content = dark ? '#141b2d' : '#fff6ec';
+    });
+    if (show) toast(THEME_LABEL[theme]);
+  }
+
   // ---------- Écrans ----------
   function showLogin(msg) {
     $('#app').hidden = true;
@@ -535,6 +560,11 @@
 
     $('#btn-finish').addEventListener('click', onFinish);
 
+    $('#theme-btn').addEventListener('click', () => {
+      theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+      lsSet('to_theme', theme);
+      applyTheme(true);
+    });
     $('#who').addEventListener('click', () => { toast($('#who').dataset.status || ''); sync(); });
 
     document.querySelectorAll('#sheet [data-close]').forEach(el => el.addEventListener('click', closeSheet));
@@ -578,6 +608,7 @@
     if (!token) { showLogin(); return; }
     $('#app').hidden = false;
     bind();
+    applyTheme(false);
     derive();
     showView(view === 'stock' ? 'stock' : 'courses');
     render();
